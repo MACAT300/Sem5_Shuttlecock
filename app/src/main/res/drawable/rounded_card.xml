@@ -3,6 +3,6 @@
 
     <solid android:color="@color/bluegrey"/>
 
-    <corners android:radius="16dp"/>
+    <corners android:radius="50dp"/>
 
 </shape>

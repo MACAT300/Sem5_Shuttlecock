@@ -89,8 +89,8 @@
                     android:layout_margin="5dp"
                     android:background="@drawable/rounded_card"
                     android:backgroundTint="@color/blue2"
-                    android:textColor="@color/white"
-                    android:text="YONEX" />
+                    android:text="YONEX"
+                    android:textColor="@color/white" />
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnVICTOR"
