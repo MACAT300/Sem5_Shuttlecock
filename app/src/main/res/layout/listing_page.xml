@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:background="@color/blue1"
+    android:paddingTop="5dp"
+    >
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bluegrey"
+        android:orientation="vertical"
+        tools:layout_editor_absoluteX="-39dp"
+        tools:layout_editor_absoluteY="0dp">
+
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/blue1"
+            android:orientation="horizontal"
+            android:paddingTop="15dp">
+
+            <EditText
+                android:id="@+id/searchEditText"
+                android:layout_width="324dp"
+                android:layout_height="50dp"
+                android:layout_margin="10dp"
+                android:background="@drawable/rounded_start"
+                android:drawableStart="@drawable/search1"
+                android:drawablePadding="12dp"
+                android:drawableTint="@color/black"
+                android:hint="Search"
+                android:paddingStart="20dp"
+                android:textColorHint="@color/black"
+                android:textSize="20sp"
+                android:backgroundTint="@null"
+                android:focusable="true"
+                android:focusableInTouchMode="true"/>
+
+            <ImageButton
+                android:id="@+id/shopping_button"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginLeft="11dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginRight="18dp"
+                android:layout_marginBottom="18dp"
+                android:background="@drawable/shopping"
+                android:backgroundTint="@color/white" />
+
+        </LinearLayout>
+
+
+        <!-- Categories (HORIZONTAL) -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAll"
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/rounded_card"
+                    android:backgroundTint="@color/blue2"
+                    android:textColor="@color/white"
+                    android:text="All" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnYONEX"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/rounded_card"
+                    android:backgroundTint="@color/blue2"
+                    android:textColor="@color/white"
+                    android:text="YONEX" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnVICTOR"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/rounded_card"
+                    android:backgroundTint="@color/blue2"
+                    android:textColor="@color/white"
+                    android:text="VICTOR" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnLINING"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/rounded_card"
+                    android:backgroundTint="@color/blue2"
+                    android:textColor="@color/white"
+                    android:text="LI-NING" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnRSL"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/rounded_card"
+                    android:backgroundTint="@color/blue2"
+                    android:textColor="@color/white"
+                    android:text="RSL" />
+
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+
+        <!-- Products (VERTICAL) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/ball_recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
