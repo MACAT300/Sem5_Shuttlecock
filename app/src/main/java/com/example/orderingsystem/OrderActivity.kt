@@ -1,7 +1,10 @@
 package com.example.orderingsystem
 
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -14,15 +17,23 @@ class OrderActivity : AppCompatActivity() {
 
     // 显示总价格的 TextView
     private lateinit var totalText: TextView
+    private lateinit var recycler: RecyclerView
+    private lateinit var emptyText: TextView
+    private lateinit var bottomBar: LinearLayout
+    private lateinit var emptyState: LinearLayout
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // 加载订单页面布局
         setContentView(R.layout.order_page)
 
+        emptyText = findViewById(R.id.emptyText)
+        bottomBar = findViewById(R.id.bottomBar)
+        emptyState = findViewById(R.id.emptyState)
+
         // 获取 RecyclerView 和 Total Price TextView
-        val recycler = findViewById<RecyclerView>(R.id.orderRecyclerView)
+        recycler = findViewById(R.id.orderRecyclerView)
         totalText = findViewById(R.id.totalPrice)
 
         // 设置 RecyclerView 为垂直列表
@@ -124,6 +135,8 @@ class OrderActivity : AppCompatActivity() {
     /**
      * 重新计算购物车总价格
      */
+
+
     private fun updateTotal() {
 
         // 商品价格 × 数量
@@ -133,5 +146,13 @@ class OrderActivity : AppCompatActivity() {
 
         // 显示总价格
         totalText.text = "Total: RM %.2f".format(total)
+
+        // 判断购物车是否为空
+        val isEmpty = CartManager.cartList.isEmpty()
+
+        emptyState.visibility = if (isEmpty) View.VISIBLE else View.GONE
+        recycler.visibility = if (isEmpty) View.GONE else View.VISIBLE
+        bottomBar.visibility = if (isEmpty) View.GONE else View.VISIBLE
+        bottomBar.visibility = if (isEmpty) View.GONE else View.VISIBLE
     }
 }

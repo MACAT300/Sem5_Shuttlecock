@@ -62,9 +62,13 @@ class OrderAdapter(
 
         // Remove item from cart
         holder.delete.setOnClickListener {
-            list.removeAt(position) // Remove item from the list
-            CartManager.removeItem(item) // remove data
-            notifyItemRemoved(position)
+            val currentPosition = holder.adapterPosition
+            if (currentPosition == RecyclerView.NO_ID.toInt() || currentPosition < 0 || currentPosition >= list.size) return@setOnClickListener
+
+            val currentItem = list[currentPosition]
+            list.removeAt(currentPosition)
+            CartManager.removeItem(currentItem)
+            notifyItemRemoved(currentPosition)
             onChange()
         }
     }
